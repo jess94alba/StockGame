@@ -1,28 +1,15 @@
 package com.StockGame.StockGame.dtos;
 
-import jakarta.persistence.*;
+import com.StockGame.StockGame.models.RoleName;
 import lombok.Data;
-import java.util.List;
+import java.util.Set;
 
 @Data
-@Entity
-@Table(name = "usuarios")
 public class UsuarioDto {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long usuario_id;
-
+    private Long usuarioId;
     private String nombre;
     private String email;
-    private String contrasena;
-    private String rol;
-
-    // Relación con pedidos
-    @OneToMany(mappedBy = "usuario")
-    private List<PedidoDto> pedidos;
-
-    @OneToMany(mappedBy = "usuario")
-    private List<DireccionDto> direcciones;
+    private String nitEmpresa;
+    private Set<RoleName> roles;
+    private String tokenUsado;
 }
-

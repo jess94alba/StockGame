@@ -1,16 +1,12 @@
 package com.StockGame.StockGame.dtos;
 
-import jakarta.persistence.*;
 import lombok.Data;
+import java.util.Set;
 
 @Data
-@Entity
-@Table(name = "tipos_refrigeracion")
 public class TipoRefrigeracionDto {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long tipo_refrigeracion_id;
+    private Long tipoRefrigeracionId;
+    private String nombre; // Ej: Aire, Líquida AIO, Custom Loop
 
-    private String nombre; // Ej: Aire, Liquida AIO, Custom Loop
+    private Set<SocketDto> socketsCompatibles; // Relación con los DTOs de sockets
 }
-
